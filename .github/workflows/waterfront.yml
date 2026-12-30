@@ -1,0 +1,50 @@
+name: Waterfront
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * 1'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/waterfront.yml']
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Draw twelve completed weeks of public profile activity
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh api graphql -f query='{user(login:"ysys3318"){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}' > calendar.json
+          python3 - <<'PY'
+          import json, base64, subprocess
+          from datetime import date
+          weeks = json.load(open('calendar.json'))['data']['user']['contributionsCollection']['contributionCalendar']['weeks'][-13:-1]
+          days = [w['contributionDays'] for w in weeks]
+          assert len(days)==12 and all(len(d)==7 for d in days)
+          totals = [sum(d['contributionCount'] for d in week) for week in days]
+          active = sum(d['contributionCount']>0 for week in days for d in week)
+          def label(d):
+              return date.fromisoformat(d['date']).strftime('%b %d')
+          svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 188" width="960" height="188" font-family="monospace" fill="#e6f7ff"><rect width="960" height="188" rx="14" fill="#081c31"/>',
+                 f'<text x="28" y="39" font-size="18" fill="#7dd3fc">GITHUB / 12 WEEKS</text><text x="28" y="91" font-size="32" font-weight="bold">{sum(totals)} contributions</text><text x="28" y="130" font-size="21">{active} active days</text>',
+                 '<path d="M382 136H932" stroke="#5798bc"/>']
+          for i,n in enumerate(totals):
+              x=390+46*i
+              h=round(90*n/max(1,max(totals)))
+              svg.append(f'<rect x="{x}" y="{135-h}" width="34" height="{h}" fill="#22668b"/><text x="{x+17}" y="{126-h}" text-anchor="middle" font-size="16">{n}</text>')
+              for j in range(5,h,8):
+                  svg.append(f'<path d="M{x+4} {136-j}h27" stroke="#82e1eb" stroke-width="3" stroke-dasharray="5 3"/>')
+              for j in range(min(3,h//10)):
+                  svg.append(f'<path d="M{x+4+j*2} {142+j*5}h{25-j*5}" stroke="#3987ad"/>')
+          svg.append(f'<text x="28" y="165" font-size="17" fill="#b4cee3">{label(days[0][0])} – {label(days[-1][-1])}</text><text x="390" y="177" font-size="15">OLDEST</text><text x="930" y="177" text-anchor="end" font-size="15">LATEST WEEK</text></svg>')
+          open('waterfront.svg','w').write(''.join(svg))
+          PY
+          endpoint="repos/$REPO/contents/waterfront.svg"
+          sha=$(gh api "$endpoint" --jq .sha 2>/dev/null || true)
+          args=()
+          if [[ "$sha" =~ ^[a-f0-9]{40}$ ]]; then args=(-f sha="$sha"); fi
+          gh api -X PUT "$endpoint" "${args[@]}" -f message="Refresh weekly waterfront" -f content="$(base64 -w0 waterfront.svg)" --silent
