@@ -1,16 +1,44 @@
-## Hi there 👋
+<a href="https://yusofjalal.com/"><img width="100%" src="https://raw.githubusercontent.com/ysys3318/yusofjalal-portfolio/main/site/share.jpg" alt="Yusof Jalal · يوسف جلال — Jeddah by day and Halifax Harbour at night"></a>
 
-<!--
-**ysys3318/ysys3318** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<p align="center">
+  <a href="https://yusofjalal.com/"><strong>Portfolio</strong></a> &nbsp; · &nbsp;
+  <a href="https://yusofjalal.com/projects/talatna/">Try Talatna</a> &nbsp; · &nbsp;
+  <a href="https://yusofjalal.com/achievements/">Competitions</a> &nbsp; · &nbsp;
+  <a href="https://www.linkedin.com/in/yusof-jalal">LinkedIn</a>
+</p>
 
-Here are some ideas to get you started:
+## أهلاً, I’m Yusof 👋
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+I grew up in Halifax and now live in Makkah. I started coding games in Scratch in third grade. These days I use Swift for Apple apps, C++ for programming contests and Python for data projects.
+
+**Right now** I’m building [JARVIS](https://yusofjalal.com/projects/#jarvis), a voice assistant for macOS. One question keeps coming up while I work on its memory. How do you tell the difference between a passing comment and something worth remembering?
+
+## Things you can try
+
+**[Talatna · طلعتنا](https://apps.apple.com/sa/app/id6788519612)** &nbsp; `SwiftUI` &nbsp; `iOS`
+
+One friend pays for dinner, another covers the ride, and only three people get coffee. I built Talatna to figure out who owes whom in as few transfers as possible. It works in Arabic and English. [Split a sample bill in your browser →](https://yusofjalal.com/projects/talatna/)
+
+**[Mizan](https://github.com/Kuriyeatsuchi/Mizan)** &nbsp; `Python` &nbsp; `NASA Space Apps`
+
+NASA changed the source of its sunlight data in 2001. Could that look like a shift in the climate? I added a check for that change and 12 automated tests to our team’s trend analysis tool. [See how we tested it →](https://yusofjalal.com/projects/#mizan)
+
+**[Two Homes](https://github.com/ysys3318/yusofjalal-portfolio)** &nbsp; `JavaScript` &nbsp; `three.js`
+
+I turned the places I grew up in into a portfolio. Pick a starting point below, then click the laptop screen to cross the Atlantic.
+
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://yusofjalal.com/?place=harbour&amp;there=makkah"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ysys3318/yusofjalal-portfolio/main/site/worlds/harbour-night-flat.png"><img width="100%" src="https://raw.githubusercontent.com/ysys3318/yusofjalal-portfolio/main/site/worlds/harbour-day-flat.png" alt="Halifax waterfront"></picture><br><strong>Halifax · Nova Scotia</strong></a></td>
+<td width="50%" align="center"><a href="https://yusofjalal.com/?place=makkah&amp;there=harbour"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ysys3318/yusofjalal-portfolio/main/site/worlds/makkah-night-flat.png"><img width="100%" src="https://raw.githubusercontent.com/ysys3318/yusofjalal-portfolio/main/site/worlds/makkah-day-flat.png" alt="Makkah skyline"></picture><br><strong>Makkah · مكة</strong></a></td>
+</tr>
+</table>
+
+<details>
+<summary><strong>Beyond the keyboard</strong> &nbsp; · &nbsp; Competitions and 3D printing</summary>
+
+I won a national bronze medal in [ATHKA 2024](https://yusofjalal.com/achievements/#athka) and reached the [2026 NSMO national finals](https://yusofjalal.com/achievements/#nsmo) in informatics.
+
+I also design and [3D print](https://yusofjalal.com/projects/#prints) custom pieces, from name tags to keychains with NFC chips. You can even spin a 3D model of my ATHKA medal on my site.
+
+</details>
